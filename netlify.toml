@@ -2,7 +2,7 @@
   command = "npm run build"
   publish = "dist"
 
-# Redirections pour les fichiers SEO (doivent être AVANT la redirection SPA)
+# Fichiers SEO, servis tels quels
 [[redirects]]
   from = "/robots.txt"
   to = "/robots.txt"
@@ -13,11 +13,98 @@
   to = "/sitemap.xml"
   status = 200
 
-# Redirections pour SPA (Single Page Application)
+# Pages publiques (/, /methode, /tarifs...) : aucune règle. Netlify sert le fichier HTML
+# généré au build par scripts/prerender.mjs, par exemple tarifs.html pour /tarifs.
+#
+# URL inconnue : aucune règle non plus. Netlify sert 404.html avec un code 404.
+#
+# Routes privées et de connexion : coquille neutre app.html, remplie par le navigateur.
+# Toute nouvelle route privée de src/App.tsx doit avoir sa règle ici : le build le vérifie.
 [[redirects]]
-  from = "/*"
-  to = "/index.html"
+  from = "/connexion"
+  to = "/app.html"
   status = 200
+
+[[redirects]]
+  from = "/reset-password"
+  to = "/app.html"
+  status = 200
+
+[[redirects]]
+  from = "/force-password-change"
+  to = "/app.html"
+  status = 200
+
+[[redirects]]
+  from = "/offline"
+  to = "/app.html"
+  status = 200
+
+[[redirects]]
+  from = "/client/dashboard"
+  to = "/app.html"
+  status = 200
+
+[[redirects]]
+  from = "/client/rendez-vous"
+  to = "/app.html"
+  status = 200
+
+[[redirects]]
+  from = "/client/documents"
+  to = "/app.html"
+  status = 200
+
+[[redirects]]
+  from = "/client/mes-donnees"
+  to = "/app.html"
+  status = 200
+
+[[redirects]]
+  from = "/client/messages"
+  to = "/app.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/dashboard"
+  to = "/app.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/clients"
+  to = "/app.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/clients/:clientId"
+  to = "/app.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/rendez-vous"
+  to = "/app.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/parametres"
+  to = "/app.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/documents"
+  to = "/app.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/messages"
+  to = "/app.html"
+  status = 200
+
+# Bouton « Accéder à mon espace » des emails de confirmation de rendez-vous
+[[redirects]]
+  from = "/login"
+  to = "/connexion"
+  status = 302
 
 # Headers de sécurité
 [[headers]]

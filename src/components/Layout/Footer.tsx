@@ -1,7 +1,16 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Instagram } from 'lucide-react';
 
 export function Footer() {
+  // Premier affichage identique au HTML généré au build, puis année en cours :
+  // sans cela, un site non redéployé depuis le 1er janvier provoque une erreur d'hydratation.
+  const [year, setYear] = useState(__BUILD_YEAR__);
+
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
+
   return (
     <footer className="bg-gray-50 border-t border-gray-200 mt-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -72,7 +81,7 @@ export function Footer() {
 
         <div className="border-t border-gray-200 mt-8 pt-6 text-center">
           <p className="font-body text-sm text-gray-600">
-            © {new Date().getFullYear()} Cabinet de Graphothérapie. Tous droits réservés.
+            © {year} Cabinet de Graphothérapie. Tous droits réservés.
           </p>
         </div>
       </div>

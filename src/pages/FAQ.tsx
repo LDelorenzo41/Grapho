@@ -69,11 +69,10 @@ export function FAQ() {
                     <ChevronDown className="w-5 h-5 text-primary flex-shrink-0" />
                   )}
                 </button>
-                {openIndex === index && (
-                  <div className="px-6 pb-4">
-                    <p className="font-body text-gray-700">{faq.answer}</p>
-                  </div>
-                )}
+                {/* Toujours dans le HTML (lisible par Google), masquée tant que la question est fermée */}
+                <div className="px-6 pb-4" hidden={openIndex !== index}>
+                  <p className="font-body text-gray-700">{faq.answer}</p>
+                </div>
               </div>
             ))}
           </div>
