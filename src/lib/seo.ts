@@ -31,11 +31,11 @@ export const pageSEO: Record<string, PageSEO> = {
   },
   '/tarifs': {
     title: 'Tarifs Graphothérapie - Bilan et Séances | Philippine Cornet',
-    description: 'Tarifs des séances de graphothérapie à Chargé (37) : bilan initial 170€, séance de suivi 50€. Informations sur le remboursement par les mutuelles.',
+    description: 'Tarifs des séances de graphothérapie à Chargé (37) : premier rendez-vous 30€, séance de remédiation 50€. Informations sur le remboursement par les mutuelles.',
   },
   '/faq': {
     title: 'FAQ Graphothérapie - Questions Fréquentes | Philippine Cornet',
-    description: 'Réponses aux questions fréquentes sur la graphothérapie : âge minimum, nombre de séances, remboursement, différence avec ergothérapie.',
+    description: 'Réponses aux questions fréquentes sur la graphothérapie : âge minimum, remboursement, prescription médicale, différence avec ergothérapie.',
   },
   '/contact': {
     title: 'Contact et Prise de RDV | Philippine Cornet Graphothérapeute Chargé',
