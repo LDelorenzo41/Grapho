@@ -7,7 +7,7 @@ export function Legal() {
         <div className="prose prose-lg font-body text-gray-700 space-y-6">
           <section>
             <h2 className="font-title text-2xl font-bold text-text mb-4">Éditeur du site</h2>
-            <p>
+            <div>
               <strong>Cabinet de Graphothérapie</strong><br />
               Philippine Cornet<br />
               <p className="font-body text-text">
@@ -23,7 +23,7 @@ export function Legal() {
 
               Email : philippine.cornet@gmail.com<br />
               Téléphone : 06 38 60 30 14
-            </p>
+            </div>
           </section>
 
           <section>

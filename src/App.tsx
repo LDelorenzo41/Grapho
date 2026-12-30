@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import { Layout } from './components/Layout/Layout';
 import { ProtectedRoute } from './components/ProtectedRoute';
@@ -15,6 +15,7 @@ import { Legal } from './pages/Legal';
 import { Privacy } from './pages/Privacy';
 import { Login } from './pages/Login';
 import { Offline } from './pages/Offline';
+import { NotFound } from './pages/NotFound';
 
 import { ClientDashboard } from './pages/client/ClientDashboard';
 import { ClientAppointments } from './pages/client/ClientAppointments';
@@ -31,10 +32,11 @@ import { ClientMessages } from './pages/client/ClientMessages';
 import { ResetPassword } from './pages/ResetPassword';
 import { ForcePasswordChangePage } from './pages/ForcePasswordChangePage';
 
+// Le routeur est fourni par l'appelant : BrowserRouter dans le navigateur (main.tsx),
+// StaticRouter pendant le build (entry-server.tsx).
 function App() {
   return (
-    <BrowserRouter>
-      <AuthProvider>
+    <AuthProvider>
       <SEO /> {/* <-- AJOUTER ICI */}
         <Layout>
           <Routes>
@@ -148,12 +150,13 @@ function App() {
               }
             />
 
-            <Route path="*" element={<Navigate to="/" replace />} />
+            {/* Adresse écrite dans les emails de confirmation de RDV : la vraie page est /connexion */}
+            <Route path="/login" element={<Navigate to="/connexion" replace />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </Layout>
         <CookieBanner />
-      </AuthProvider>
-    </BrowserRouter>
+    </AuthProvider>
   );
 }
 
